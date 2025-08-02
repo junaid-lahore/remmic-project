@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+{%load static%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remmic - Premium Real Estate Solutions | Buy & Sell Luxury Properties</title>
+    <meta name="description" content="Discover luxury properties with Remmic - Your trusted partner in premium real estate. Expert guidance for buying, selling, and investing in exceptional homes. Mobile-friendly real estate website with advanced search tools.">
+
+    <!-- Additional SEO Meta Tags -->
+    <meta name="keywords" content="luxury real estate, buy property, sell property, real estate agent, premium homes, property investment, real estate services">
+    <meta name="author" content="Remmic Real Estate">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://remmic.com">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://remmic.com">
+    <meta property="og:title" content="Remmic - Premium Real Estate Solutions">
+    <meta property="og:description" content="Discover luxury properties with Remmic - Your trusted partner in premium real estate.">
+    <meta property="og:image" content="https://remmic.com/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://remmic.com">
+    <meta property="twitter:title" content="Remmic - Premium Real Estate Solutions">
+    <meta property="twitter:description" content="Discover luxury properties with Remmic - Your trusted partner in premium real estate.">
+    <meta property="twitter:image" content="https://remmic.com/images/twitter-image.jpg">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/custom.css' %}">
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --primary-dark: #1e3a8a;
+            --accent-gold: #f59e0b;
+            --gray-900: #0f172a;
+            --gray-800: #1e293b;
+            --gray-700: #334155;
+            --gray-600: #475569;
+            --gray-500: #64748b;
+            --gray-400: #94a3b8;
+            --gray-300: #cbd5e1;
+            --gray-200: #e2e8f0;
+            --gray-100: #f1f5f9;
+            --gray-50: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-700);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        /* Navigation */
+        .navbar {
+            backdrop-filter: blur(15px);
+            background-color: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .brand-r {
+            color: var(--primary-color);
+            font-size: 1.75rem;
+        }
+
+        .brand-tagline {
+            font-size: 0.6rem;
+            color: var(--gray-600);
+            letter-spacing: 1px;
+            margin-top: -2px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--gray-700) !important;
+            padding: 8px 16px !important;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            background-color: rgba(30, 64, 175, 0.1);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-outline-light {
+            border: 2px solid white;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 8px;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary-color) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(30, 41, 59, 0.8)),
+                        url('https://images.pexels.com/photos/1370704/pexels-photo-1370704.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.text-highlight {
+  color: #38bdf8; /* sky blue for contrast */
+}
+
+.brand-highlight {
+  color: #facc15; /* gold-yellow (like "luxury") */
+}
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            text-shadow:
+                1px 2px rgba(0, 0, 0, 0.8),
+                0 0 10px rgba(255, 255, 255, 0.2);
+            opacity: 0.95;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--gray-800);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Sections */
+        .section {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-gold));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Service Cards */
+        .service-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-gold));
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(30, 64, 175, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .service-icon i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Property Cards */
+        .property-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-card img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .property-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .property-features > div {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--gray-200);
+            color: var(--gray-600);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Forms */
+        .form-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control {
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            background: var(--gray-50);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(30, 64, 175, 0.05);
+        }
+
+        /* Stats */
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(30, 64, 175, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .stat-icon i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        /* Team */
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .team-image img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover .team-image img {
+            transform: scale(1.05);
+        }
+
+        /* Contact */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(30, 64, 175, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--gray-900), var(--gray-800));
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 4px 0;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .social-links a {
+            color: #cbd5e1;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-right: 0.5rem;
+        }
+
+        .social-links a:hover {
+            color: white;
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Loading Animation */
+        .btn.loading {
+            position: relative;
+            color: transparent;
+            pointer-events: none;
+        }
+
+        .btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 80vh;
+                background-attachment: scroll;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.3;
+            }
+
+            .brand-highlight {
+                display: block;
+                margin-top: 0.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-icon {
+                margin: 0 auto 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showSection('home')">
+                <div class="brand-logo">
+                    <div class="brand-icon">
+                        <i class="bi bi-house-door-fill"></i>
+                    </div>
+                    <div>
+                        <div class="brand-text">
+                            <span class="brand-r">R</span>EMMIC
+                        </div>
+                        <div class="brand-tagline">LUXURY REAL ESTATE</div>
+                    </div>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showSection('home')">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="propertiesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Properties
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showSection('properties')">Browse Properties</a></li>
+                            <li><a class="dropdown-item" href="{% url 'properties' %}">View All Properties</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="sellDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Sell Property
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showSection('sell')">Quick List</a></li>
+                            <li><a class="dropdown-item" href="list-property.html">Full Listing Form</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            About
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showSection('about')">About Overview</a></li>
+                            <li><a class="dropdown-item" href="about.html">Full About Page</a></li>
+                        </ul>
+                    <!-- </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('portfolio')">Portfolio</a>
+                    </li> -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="contactDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Contact
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showSection('contact')">Quick Contact</a></li>
+                            <li><a class="dropdown-item" href="contact.html">Full Contact Page</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#authModal">
+                    <i class="bi bi-person me-2"></i>
+                    LOGIN
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="hero-badge">
+                                <i class="bi bi-award me-2"></i>
+                                Award-Winning Real Estate Excellence
+
+                            </div>
+                            <h1 class="hero-title">
+                             Discover <span class="text-highlight">Luxury Living</span> with
+                             <span class="brand-highlight">Remmic</span>
+                            </h1>
+
+                            <p class="hero-subtitle">Experience premium real estate services and find exceptional properties in the world's most desirable locations.</p>
+                            <div class="d-flex gap-3 flex-wrap mb-4">
+                                <button class="btn btn-primary btn-lg" onclick="showSection('properties')">
+                                    Explore Properties
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                                <button class="btn btn-outline-light btn-lg" onclick="showSection('sell')">
+                                    List Your Property
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-4">
+                                    <div class="text-center">
+                                        <h3 class="mb-1">2,500+</h3>
+                                        <p class="mb-0 small">Happy Clients</p>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="text-center">
+                                        <h3 class="mb-1">$2.5B+</h3>
+                                        <p class="mb-0 small">Properties Sold</p>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="text-center">
+                                        <h3 class="mb-1">15+</h3>
+                                        <p class="mb-0 small">Years Experience</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <section class="py-5 bg-light">
+                <div class="container">
+                    <h2 class="section-title">Premium Services</h2>
+                    <p class="section-subtitle">Comprehensive real estate solutions tailored to your needs</p>
+
+                    <div class="row g-4 mb-5">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 service-card">
+                                <div class="card-body p-4">
+                                    <div class="service-icon">
+                                        <i class="bi bi-search"></i>
+                                    </div>
+                                    <h3 class="card-title h5">Property Search</h3>
+                                    <p class="card-text">Find your perfect home with our advanced search tools and expert market knowledge. Access exclusive off-market properties.</p>
+                                    <ul class="list-unstyled small mb-3">
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Advanced property matching</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Market trend analysis</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Virtual property tours</li>
+                                    </ul>
+                                    <button class="btn btn-primary" onclick="showSection('properties')">Explore Properties</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 service-card">
+                                <div class="card-body p-4">
+                                    <div class="service-icon">
+                                        <i class="bi bi-graph-up-arrow"></i>
+                                    </div>
+                                    <h3 class="card-title h5">Property Selling</h3>
+                                    <p class="card-text">Maximize your property value with our strategic marketing and negotiation expertise. Premium listing services included.</p>
+                                    <ul class="list-unstyled small mb-3">
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Professional photography</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Digital marketing campaigns</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Expert negotiations</li>
+                                    </ul>
+                                    <button class="btn btn-primary" onclick="showSection('sell')">List Your Property</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 service-card">
+                                <div class="card-body p-4">
+                                    <div class="service-icon">
+                                        <i class="bi bi-shield-check"></i>
+                                    </div>
+                                    <h3 class="card-title h5">Investment Advisory</h3>
+                                    <p class="card-text">Make informed investment decisions with our comprehensive market analysis and insights from industry experts.</p>
+                                    <ul class="list-unstyled small mb-3">
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Portfolio optimization</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>ROI projections</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Risk assessment</li>
+                                    </ul>
+                                    <button class="btn btn-primary" onclick="showSection('contact')">Learn More</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 service-card">
+                                <div class="card-body p-4">
+                                    <div class="service-icon">
+                                        <i class="bi bi-building"></i>
+                                    </div>
+                                    <h3 class="card-title h5">Property Management</h3>
+                                    <p class="card-text">Complete property management solutions for luxury real estate investors and property owners.</p>
+                                    <ul class="list-unstyled small mb-3">
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Tenant screening</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Maintenance coordination</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Financial reporting</li>
+                                    </ul>
+                                    <button class="btn btn-primary" onclick="showSection('contact')">Get Started</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 service-card">
+                                <div class="card-body p-4">
+                                    <div class="service-icon">
+                                        <i class="bi bi-calculator"></i>
+                                    </div>
+                                    <h3 class="card-title h5">Property Valuation</h3>
+                                    <p class="card-text">Accurate property valuations using advanced market analytics and comparable property analysis.</p>
+                                    <ul class="list-unstyled small mb-3">
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>CMA reports</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Market trend analysis</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Investment potential</li>
+                                    </ul>
+                                    <button class="btn btn-primary" onclick="showSection('contact')">Get Valuation</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 service-card">
+                                <div class="card-body p-4">
+                                    <div class="service-icon">
+                                        <i class="bi bi-star"></i>
+                                    </div>
+                                    <h3 class="card-title h5">Concierge Services</h3>
+                                    <p class="card-text">Personalized concierge services for our VIP clients including relocation assistance and lifestyle consulting.</p>
+                                    <ul class="list-unstyled small mb-3">
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Relocation assistance</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>School district guidance</li>
+                                        <li><i class="bi bi-check2 text-primary me-2"></i>Lifestyle consulting</li>
+                                    </ul>
+                                    <button class="btn btn-primary" onclick="showSection('contact')">VIP Services</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Benefits -->
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="card service-card">
+                                <div class="card-body p-5">
+                                    <div class="row align-items-center">
+                                        <div class="col-lg-8">
+                                            <h3 class="mb-3">Why Choose Remic Real Estate?</h3>
+                                            <p class="mb-4 text-muted">With over 15 years of experience in luxury real estate, we provide unmatched expertise and personalized service to every client. Our commitment to excellence ensures you receive the highest level of professional service in the industry.</p>
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="service-icon me-3" style="width: 40px; height: 40px;">
+                                                            <i class="bi bi-award" style="font-size: 1rem;"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="mb-0">Award-Winning Service</h6>
+                                                            <small class="text-muted">Industry recognition & excellence</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="service-icon me-3" style="width: 40px; height: 40px;">
+                                                            <i class="bi bi-clock" style="font-size: 1rem;"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="mb-0">24/7 Support</h6>
+                                                            <small class="text-muted">Always available for our clients</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="service-icon me-3" style="width: 40px; height: 40px;">
+                                                            <i class="bi bi-globe" style="font-size: 1rem;"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="mb-0">Global Network</h6>
+                                                            <small class="text-muted">International luxury markets</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="service-icon me-3" style="width: 40px; height: 40px;">
+                                                            <i class="bi bi-shield-check" style="font-size: 1rem;"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="mb-0">Trusted Expertise</h6>
+                                                            <small class="text-muted">Licensed & insured professionals</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 text-center">
+                                            <div class="service-icon mx-auto mb-3" style="width: 100px; height: 100px;">
+                                                <i class="bi bi-house-heart" style="font-size: 2.5rem;"></i>
+                                            </div>
+                                            <h4 class="text-primary">15+ Years</h4>
+                                            <p class="text-muted mb-0">of Luxury Real Estate Excellence</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Market Insights Section -->
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="section-title">Market Insights</h2>
+                    <p class="section-subtitle">Stay informed with the latest luxury real estate market trends and analysis</p>
+
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="card service-card">
+                                <div class="card-body p-4">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <img src="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=400" class="img-fluid rounded" alt="Market Report" loading="lazy">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <span class="badge bg-primary mb-2">Latest Report</span>
+                                            <h4 class="card-title">Q4 2024 Luxury Market Report</h4>
+                                            <p class="card-text">Comprehensive analysis of luxury real estate trends showing a 12% increase in high-end property values across major metropolitan areas. Manhattan luxury condos lead with 15% appreciation.</p>
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <small class="text-muted">Published: December 2024</small>
+                                                <button class="btn btn-outline-primary btn-sm">Download Report</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card service-card mt-4">
+                                <div class="card-body p-4">
+                                    <h4 class="card-title mb-4">Market Performance Highlights</h4>
+                                    <div class="row g-3">
+                                        <div class="col-sm-6">
+                                            <div class="d-flex align-items-center">
+                                                <div class="service-icon me-3" style="width: 50px; height: 50px;">
+                                                    <i class="bi bi-graph-up-arrow text-success" style="font-size: 1.2rem;"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1 text-success">+12% YoY Growth</h6>
+                                                    <small class="text-muted">Luxury property values</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="d-flex align-items-center">
+                                                <div class="service-icon me-3" style="width: 50px; height: 50px;">
+                                                    <i class="bi bi-clock-history text-warning" style="font-size: 1.2rem;"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1 text-warning">45 Days</h6>
+                                                    <small class="text-muted">Average days on market</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="d-flex align-items-center">
+                                                <div class="service-icon me-3" style="width: 50px; height: 50px;">
+                                                    <i class="bi bi-house text-primary" style="font-size: 1.2rem;"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1 text-primary">850+ Sales</h6>
+                                                    <small class="text-muted">Luxury transactions (Q4)</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="d-flex align-items-center">
+                                                <div class="service-icon me-3" style="width: 50px; height: 50px;">
+                                                    <i class="bi bi-star text-warning" style="font-size: 1.2rem;"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1 text-warning">98.5%</h6>
+                                                    <small class="text-muted">Client satisfaction rate</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="card service-card">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title mb-4">Top Performing Markets</h5>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="fw-semibold">Manhattan, NY</span>
+                                            <span class="text-success">+15%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="fw-semibold">Beverly Hills, CA</span>
+                                            <span class="text-success">+13%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" style="width: 78%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="fw-semibold">Miami Beach, FL</span>
+                                            <span class="text-success">+11%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="fw-semibold">Aspen, CO</span>
+                                            <span class="text-success">+9%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card service-card mt-4">
+                                <div class="card-body p-4 text-center">
+                                    <div class="service-icon mx-auto mb-3">
+                                        <i class="bi bi-bell"></i>
+                                    </div>
+                                    <h5 class="card-title">Market Alerts</h5>
+                                    <p class="card-text small">Get instant notifications about new luxury listings and market changes in your areas of interest.</p>
+                                    <button class="btn btn-primary btn-sm w-100">Subscribe to Alerts</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Education & Resources Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title">Real Estate Education & Resources</h2>
+                <p class="section-subtitle">Empowering clients with knowledge and insights for informed real estate decisions</p>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4">
+                                <div class="service-icon">
+                                    <i class="bi bi-book"></i>
+                                </div>
+                                <h4 class="card-title">Buyer's Guide</h4>
+                                <p class="card-text">Comprehensive guide to purchasing luxury real estate, including financing options, inspection processes, and negotiation strategies.</p>
+                                <div class="mb-3">
+                                    <small class="text-muted">Topics covered:</small>
+                                    <ul class="list-unstyled small mt-2">
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Pre-approval process</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Property inspections</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Closing procedures</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Investment strategies</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline-primary w-100">Download Guide</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4">
+                                <div class="service-icon">
+                                    <i class="bi bi-graph-up"></i>
+                                </div>
+                                <h4 class="card-title">Seller's Toolkit</h4>
+                                <p class="card-text">Essential resources for property owners looking to maximize their home's value and achieve optimal selling results.</p>
+                                <div class="mb-3">
+                                    <small class="text-muted">Resources included:</small>
+                                    <ul class="list-unstyled small mt-2">
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Home staging tips</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Pricing strategies</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Marketing checklist</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Legal requirements</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline-primary w-100">Access Toolkit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4">
+                                <div class="service-icon">
+                                    <i class="bi bi-calculator"></i>
+                                </div>
+                                <h4 class="card-title">Financial Calculators</h4>
+                                <p class="card-text">Interactive tools to help you make informed financial decisions for your real estate investments and purchases.</p>
+                                <div class="mb-3">
+                                    <small class="text-muted">Available calculators:</small>
+                                    <ul class="list-unstyled small mt-2">
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Mortgage calculator</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>ROI analyzer</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Property tax estimator</li>
+                                        <li><i class="bi bi-arrow-right text-primary me-2"></i>Affordability calculator</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-outline-primary w-100">Use Calculators</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Articles -->
+                <h3 class="text-center mb-4">Latest Educational Articles</h3>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card service-card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="https://images.pexels.com/photos/1370704/pexels-photo-1370704.jpeg?auto=compress&cs=tinysrgb&w=300" class="img-fluid h-100 object-fit-cover rounded-start" alt="Real Estate Investment" loading="lazy">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body p-3">
+                                        <span class="badge bg-secondary mb-2">Investment</span>
+                                        <h5 class="card-title">Luxury Real Estate Investment Strategies for 2025</h5>
+                                        <p class="card-text small">Discover the top investment opportunities in luxury real estate markets and learn strategies that yield consistent returns.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">5 min read</small>
+                                            <button class="btn btn-sm btn-outline-primary">Read More</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card service-card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=300" class="img-fluid h-100 object-fit-cover rounded-start" alt="Home Staging" loading="lazy">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body p-3">
+                                        <span class="badge bg-primary mb-2">Selling Tips</span>
+                                        <h5 class="card-title">Home Staging Secrets from Top Interior Designers</h5>
+                                        <p class="card-text small">Professional staging tips that can increase your property value by up to 20% and attract premium buyers.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">7 min read</small>
+                                            <button class="btn btn-sm btn-outline-primary">Read More</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card service-card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=300" class="img-fluid h-100 object-fit-cover rounded-start" alt="Market Trends" loading="lazy">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body p-3">
+                                        <span class="badge bg-success mb-2">Market Analysis</span>
+                                        <h5 class="card-title">Understanding Luxury Market Cycles and Timing</h5>
+                                        <p class="card-text small">Learn to identify market patterns and optimal timing for buying and selling luxury properties in different economic cycles.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">6 min read</small>
+                                            <button class="btn btn-sm btn-outline-primary">Read More</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card service-card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="https://images.pexels.com/photos/1438832/pexels-photo-1438832.jpeg?auto=compress&cs=tinysrgb&w=300" class="img-fluid h-100 object-fit-cover rounded-start" alt="Technology" loading="lazy">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body p-3">
+                                        <span class="badge bg-warning mb-2">Technology</span>
+                                        <h5 class="card-title">Smart Home Technology Trends in Luxury Properties</h5>
+                                        <p class="card-text small">Explore cutting-edge smart home technologies that are becoming standard in luxury real estate and driving property values.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">8 min read</small>
+                                            <button class="btn btn-sm btn-outline-primary">Read More</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Section -->
+        <section id="properties" class="section py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title">Luxury Properties</h2>
+                <p class="section-subtitle">Discover exceptional homes in the world's most desirable locations</p>
+
+                <!-- Property Filters -->
+                <div class="text-center mb-5">
+                    <button class="filter-btn active" onclick="filterProperties('all')">All Properties</button>
+                    <button class="filter-btn" onclick="filterProperties('house')">Houses</button>
+                    <button class="filter-btn" onclick="filterProperties('apartment')">Apartments</button>
+                    <button class="filter-btn" onclick="filterProperties('villa')">Villas</button>
+                    <button class="filter-btn" onclick="filterProperties('condo')">Condos</button>
+                </div>
+
+                <div class="row g-4" id="propertiesContainer">
+                    <!-- Properties will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Section -->
+        <section id="sell" class="section py-5">
+            <div class="container">
+                <h2 class="section-title">List Your Property</h2>
+                <p class="section-subtitle">Partner with us to achieve maximum value for your property</p>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card form-card">
+                            <div class="card-body p-4">
+                                <div class="text-center mb-4">
+                                    <div class="service-icon mx-auto mb-3">
+                                        <i class="bi bi-house-add"></i>
+                                    </div>
+                                    <h3>Property Information</h3>
+                                    <p class="text-muted">Provide details about your property for accurate valuation</p>
+                                </div>
+                                <form id="sellForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Full Name *</label>
+                                            <input type="text" class="form-control" placeholder="Enter your full name" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Email Address *</label>
+                                            <input type="email" class="form-control" placeholder="your.email@example.com" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Property Type *</label>
+                                            <select class="form-select" required>
+                                                <option value="">Select property type</option>
+                                                <option value="house">House</option>
+                                                <option value="apartment">Apartment</option>
+                                                <option value="condo">Condo</option>
+                                                <option value="villa">Villa</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Expected Price *</label>
+                                            <input type="text" class="form-control" placeholder="e.g., $500,000" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold">Property Location *</label>
+                                            <input type="text" class="form-control" placeholder="Enter complete address" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold">Property Description</label>
+                                            <textarea class="form-control" rows="4" placeholder="Describe your property features..."></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold">Property Images</label>
+                                            <div class="upload-area" onclick="document.getElementById('propertyImages').click()">
+                                                <i class="bi bi-cloud-upload fs-1 text-primary mb-3"></i>
+                                                <h5>Upload Property Images</h5>
+                                                <p class="mb-0">Click to browse or drag and drop images here</p>
+                                                <input type="file" class="d-none" id="propertyImages" multiple accept="image/*">
+                                            </div>
+                                        </div>
+                                        <div class="col-12 text-center">
+                                            <button type="submit" class="btn btn-primary btn-lg px-5">
+                                                <i class="bi bi-send me-2"></i>
+                                                Submit Property Listing
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section py-5">
+            <div class="container">
+                <h2 class="section-title">About Remmic</h2>
+                <p class="section-subtitle">Excellence in real estate for over 15 years. Your trusted partner in luxury property transactions.</p>
+
+                <!-- Stats -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h3 class="stat-number">2,500+</h3>
+                            <p class="stat-label">Happy Clients</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="bi bi-award-fill"></i>
+                            </div>
+                            <h3 class="stat-number">25+</h3>
+                            <p class="stat-label">Awards Won</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </div>
+                            <h3 class="stat-number">50+</h3>
+                            <p class="stat-label">Cities Covered</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="bi bi-graph-up"></i>
+                            </div>
+                            <h3 class="stat-number">$2.5B+</h3>
+                            <p class="stat-label">Properties Sold</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission -->
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8">
+                        <div class="card service-card">
+                            <div class="card-body p-4 text-center">
+                                <div class="service-icon mx-auto mb-3">
+                                    <i class="bi bi-bullseye"></i>
+                                </div>
+                                <h3 class="card-title">Our Mission</h3>
+                                <p class="card-text">To redefine luxury real estate through exceptional service, innovative technology, and unparalleled market expertise. We are committed to creating extraordinary experiences for our clients while building lasting relationships based on trust, integrity, and results.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team -->
+                <h3 class="text-center mb-4">Meet Our Expert Team</h3>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="team-member">
+                            <div class="team-image mb-3">
+                                <img src=".bolt\IMAGES\WhatsApp Image 2025-07-23 at 22.41.41_64f082d7.jpg" alt="Sarah Johnson" class="rounded-circle">
+                            </div>
+                            <h4>Junaid Tariq</h4>
+                            <p class="text-primary fw-semibold">CEO & Founder</p>
+                            <p class="text-muted">Visionary leader with 15+ years in luxury real estate. Expert in high-end property transactions and market strategy.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="team-member">
+                            <div class="team-image mb-3">
+                                <img src=".bolt\IMAGES\WhatsApp Image 2025-07-23 at 22.35.30_34a3b904.jpg" alt="Michael Chen" class="rounded-circle">
+                            </div>
+                            <h4>Muhammad khatam usmani</h4>
+                            <p class="text-primary fw-semibold">Head of Sales</p>
+                            <p class="text-muted">Luxury property specialist with $500M+ in closed transactions. Expert negotiator and market analyst.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="team-member">
+                            <div class="team-image mb-3">
+                                <img src=".bolt\IMAGES\WhatsApp Image 2025-07-23 at 22.14.27_aad91cc2.jpg" alt="Emma Rodriguez" class="rounded-circle">
+                            </div>
+                            <h4>Muhammad Lakhwi</h4>
+                            <p class="text-primary fw-semibold">Marketing Director</p>
+                            <p class="text-muted">Digital marketing expert with 1000+ successful property campaigns. Specialist in luxury brand positioning.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title">Our Portfolio</h2>
+                <p class="section-subtitle">Showcasing our successful luxury property transactions and satisfied clients</p>
+
+                <!-- Portfolio Stats -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4 text-center">
+                                <div class="service-icon mx-auto mb-3">
+                                    <i class="bi bi-trophy"></i>
+                                </div>
+                                <h4 class="stat-number">98%</h4>
+                                <p class="stat-label">Client Satisfaction</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4 text-center">
+                                <div class="service-icon mx-auto mb-3">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                                <h4 class="stat-number">45</h4>
+                                <p class="stat-label">Days Avg Sale Time</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4 text-center">
+                                <div class="service-icon mx-auto mb-3">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                </div>
+                                <h4 class="stat-number">15%</h4>
+                                <p class="stat-label">Above Market Price</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4 text-center">
+                                <div class="service-icon mx-auto mb-3">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <h4 class="stat-number">5.0</h4>
+                                <p class="stat-label">Average Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Success Stories -->
+                <h3 class="text-center mb-4">Recent Success Stories</h3>
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card property-card h-100">
+                            <div class="position-relative">
+                                <img src="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Luxury Penthouse Sold" loading="lazy">
+                                <span class="property-badge">SOLD</span>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="card-title text-success fw-bold">SOLD - $3.8M</h4>
+                                <p class="card-text">
+                                    <i class="bi bi-geo-alt me-2"></i>
+                                    Upper East Side, Manhattan
+                                </p>
+                                <div class="mb-3">
+                                    <small class="text-muted">Listed: $3.5M | Sold: $3.8M</small>
+                                    <div class="text-success fw-semibold">+8.5% Above Asking</div>
+                                </div>
+                                <p class="card-text small">Luxury penthouse with Central Park views. Sold in 28 days with multiple offers.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card property-card h-100">
+                            <div class="position-relative">
+                                <img src="https://images.pexels.com/photos/1370704/pexels-photo-1370704.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Beverly Hills Estate Sold" loading="lazy">
+                                <span class="property-badge">SOLD</span>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="card-title text-success fw-bold">SOLD - $5.2M</h4>
+                                <p class="card-text">
+                                    <i class="bi bi-geo-alt me-2"></i>
+                                    Beverly Hills, California
+                                </p>
+                                <div class="mb-3">
+                                    <small class="text-muted">Listed: $4.9M | Sold: $5.2M</small>
+                                    <div class="text-success fw-semibold">+6.1% Above Asking</div>
+                                </div>
+                                <p class="card-text small">Modern estate with pool and guest house. Attracted international buyer in 35 days.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card property-card h-100">
+                            <div class="position-relative">
+                                <img src="https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Miami Waterfront Condo Sold" loading="lazy">
+                                <span class="property-badge">SOLD</span>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="card-title text-success fw-bold">SOLD - $2.1M</h4>
+                                <p class="card-text">
+                                    <i class="bi bi-geo-alt me-2"></i>
+                                    South Beach, Miami
+                                </p>
+                                <div class="mb-3">
+                                    <small class="text-muted">Listed: $1.95M | Sold: $2.1M</small>
+                                    <div class="text-success fw-semibold">+7.7% Above Asking</div>
+                                </div>
+                                <p class="card-text small">Oceanfront condo with private beach access. High demand property sold in 21 days.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Testimonials -->
+                <h3 class="text-center mb-4">What Our Clients Say</h3>
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4">
+                                <div class="text-center mb-3">
+                                    <div class="service-icon mx-auto mb-3">
+                                        <i class="bi bi-quote"></i>
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    </div>
+                                </div>
+                                <p class="card-text">"Remic exceeded all our expectations. They sold our Manhattan penthouse for $300K above asking price in just 3 weeks!"</p>
+                                <div class="text-center">
+                                    <h6 class="fw-bold">Sarah & David Chen</h6>
+                                    <small class="text-muted">Manhattan Sellers</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4">
+                                <div class="text-center mb-3">
+                                    <div class="service-icon mx-auto mb-3">
+                                        <i class="bi bi-quote"></i>
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    </div>
+                                </div>
+                                <p class="card-text">"Professional, knowledgeable, and results-driven. Remic helped us find our dream home in Beverly Hills within our budget."</p>
+                                <div class="text-center">
+                                    <h6 class="fw-bold">Michael Rodriguez</h6>
+                                    <small class="text-muted">Beverly Hills Buyer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card service-card h-100">
+                            <div class="card-body p-4">
+                                <div class="text-center mb-3">
+                                    <div class="service-icon mx-auto mb-3">
+                                        <i class="bi bi-quote"></i>
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    </div>
+                                </div>
+                                <p class="card-text">"Outstanding service from start to finish. Their market expertise and negotiation skills are unmatched in the industry."</p>
+                                <div class="text-center">
+                                    <h6 class="fw-bold">Emma Thompson</h6>
+                                    <small class="text-muted">Miami Investor</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title">Contact Our Experts</h2>
+                <p class="section-subtitle">Ready to begin your real estate journey? Our team is here to help.</p>
+
+                <div class="row g-5">
+                    <div class="col-lg-6">
+                        <div class="card form-card">
+                            <div class="card-body p-4">
+                                <h3 class="mb-4">Get In Touch</h3>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-telephone-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-semibold">Phone</h5>
+                                        <p class="mb-1">+1 (555) 123-4567</p>
+                                        <p class="mb-0">+1 (555) 987-6543</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-envelope-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-semibold">Email</h5>
+                                        <p class="mb-1">info@remic.com</p>
+                                        <p class="mb-0">luxury@remic.com</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-semibold">Address</h5>
+                                        <p class="mb-1">123 Luxury Plaza, Suite 500</p>
+                                        <p class="mb-0">New York, NY 10001</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-clock-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-semibold">Business Hours</h5>
+                                        <p class="mb-1">Monday - Friday: 9:00 AM - 7:00 PM</p>
+                                        <p class="mb-1">Saturday: 10:00 AM - 5:00 PM</p>
+                                        <p class="mb-0">Sunday: By Appointment</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card form-card">
+                            <div class="card-body p-4">
+                                <div class="text-center mb-4">
+                                    <div class="service-icon mx-auto mb-3">
+                                        <i class="bi bi-chat-dots"></i>
+                                    </div>
+                                    <h3>Send us a Message</h3>
+                                    <p class="text-muted">We'll respond within 24 hours</p>
+                                </div>
+                                <form id="contactForm">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Full Name *</label>
+                                        <input type="text" class="form-control" placeholder="Enter your full name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Email Address *</label>
+                                        <input type="email" class="form-control" placeholder="your.email@example.com" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Subject *</label>
+                                        <select class="form-select" required>
+                                            <option value="">Select inquiry type</option>
+                                            <option value="buying">Property Buying</option>
+                                            <option value="selling">Property Selling</option>
+                                            <option value="investment">Investment Consultation</option>
+                                            <option value="valuation">Property Valuation</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Message *</label>
+                                        <textarea class="form-control" rows="5" placeholder="Tell us about your real estate needs..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-send me-2"></i>
+                                        Send Message
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="brand-logo mb-3">
+                        <div class="brand-icon">
+                            <i class="bi bi-house-door-fill"></i>
+                        </div>
+                        <div>
+                            <div class="brand-text">
+    <span class="brand-r" style="color: #0d6efd;">R</span><span class="brand-emmic" style="color: white;">EMMIC</span>
+                        </div>
+                            <div class="brand-tagline">LUXURY REAL ESTATE</div>
+                        </div>
+                    </div>
+                    <p class="mb-3">Your premier partner in luxury real estate. Excellence, integrity, and exceptional service since 2008.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <a href="#" class="footer-link" onclick="showSection('home')">Home</a>
+                    <a href="#" class="footer-link" onclick="showSection('properties')">Luxury Properties</a>
+                    <a href="#" class="footer-link" onclick="showSection('sell')">List Property</a>
+                    <a href="#" class="footer-link" onclick="showSection('about')">About Us</a>
+                    <a href="#" class="footer-link" onclick="showSection('portfolio')">Portfolio</a>
+                    <a href="#" class="footer-link" onclick="showSection('contact')">Contact</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Premium Services</h5>
+                    <a href="#" class="footer-link">Luxury Property Sales</a>
+                    <a href="#" class="footer-link">Investment Advisory</a>
+                    <a href="#" class="footer-link">Property Management</a>
+                    <a href="#" class="footer-link">Market Analysis</a>
+                    <a href="#" class="footer-link">Concierge Services</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Contact Info</h5>
+                    <p><i class="bi bi-telephone-fill text-primary me-2"></i> +1 (555) 123-4567</p>
+                    <p><i class="bi bi-envelope-fill text-primary me-2"></i> luxury@remmic.com</p>
+                    <p><i class="bi bi-geo-alt-fill text-primary me-2"></i> 123 Luxury Plaza, NY 10001</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #475569;">
+            <div class="text-center">
+                <p class="mb-0 text-muted">&copy; 2025 Remic Real Estate. All rights reserved. | <a href="#" class="footer-link">Privacy Policy</a> | <a href="#" class="footer-link">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="authModalTitle">Sign In</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="authForm" method="POST" action="{% url 'login' %}">
+                        {% csrf_token %}
+
+                        <div id="nameField" class="mb-3" style="display: none;">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" class="form-control" name="name" placeholder="Enter your full name">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" class="form-control" name="email" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="authPassword" name="password" placeholder="Enter your password" required>
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="forgotPassword" class="text-end mb-3">
+                            <a href="#" class="text-primary text-decoration-none small">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mb-3" id="authSubmitBtn">Sign In</button>
+                    </form>
+
+                    <div class="text-center">
+                        <p class="mb-0 small">
+                            <span id="authSwitchText">Don't have an account?</span>
+                            <a href="#" class="text-primary text-decoration-none" id="authSwitchLink">Sign Up</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Agent Modal -->
+    <div class="modal fade" id="contactAgentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Contact Agent</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="contactAgentContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="mb-2" id="successTitle">Success!</h4>
+                    <p class="mb-3" id="successMessage">Your message has been sent successfully.</p>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</body>
+    <!-- Bootstrap JS -->
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "name": "Remmic Real Estate",
+        "description": "Premium real estate solutions for luxury property buying, selling, and investment.",
+        "url": "https://remmic.com",
+        "logo": "https://remmic.com/images/logo.png",
+        "telephone": "+1 (555) 123-4567",
+        "email": "info@remic.com",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "123 Luxury Plaza, Suite 500",
+            "addressLocality": "New York",
+            "addressRegion": "NY",
+            "postalCode": "10001",
+            "addressCountry": "US"
+        },
+        "areaServed": ["New York", "California", "Florida", "Colorado"],
+        "serviceType": ["Property Sales", "Property Investment", "Property Management", "Market Analysis"],
+        "priceRange": "$$$$"
+    }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const loginUrl = "{% url 'login' %}";
+    const signupUrl = "{% url 'signup' %}";
+    const dashboardUrl = "{% url 'dashboard' %}";
+</script>
+    <script src="{% static 'js/script.js'%}"></script>
+</html>
