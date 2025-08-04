@@ -440,7 +440,7 @@ function handleAuthSubmit() {
         );
 
         // Optionally redirect
-       window.location.href = dashboardUrl; // or window.location.href = "/protected/";
+       i wndow.location.reload(); // or window.location.href = "/protected/";
     })
     .catch(error => {
         console.error(error);
