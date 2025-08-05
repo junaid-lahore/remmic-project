@@ -440,7 +440,7 @@ function handleAuthSubmit() {
         );
 
         // Optionally redirect
-       i wndow.location.reload(); // or window.location.href = "/protected/";
+        window.location.reload(); // or window.location.href = "/protected/";
     })
     .catch(error => {
         console.error(error);
