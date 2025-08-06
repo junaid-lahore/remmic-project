@@ -27,7 +27,7 @@ SECRET_KEY = config ('SECRET_KEY')
 
 DEBUG = config ('DEBUG')
 
-ALLOWED_HOSTS = config ('ALLOWED_HOST' , cast=Csv())
+ALLOWED_HOSTS = ['127.0.0.1','localhost','khatam.remmic.com']
 
 
 # Application definition
